@@ -1,0 +1,29 @@
+go-vc1 — pure-Go SMPTE VC-1 (WMV3 / WVC1) video decoder.
+
+This is an original Go implementation of the VC-1 decoding process, written from
+the public specification text and VLC tables of:
+
+  - SMPTE 421M / SMPTE ST 421 ("VC-1 Compressed Video Bitstream Format and
+    Decoding Process") — the published standard. Bitstream syntax and the
+    variable-length-code tables are transcribed from the standard text.
+
+It is cross-checked for bit-exactness against, but DOES NOT COPY, the following
+reference decoders, used purely as behavioural black-box oracles (instrumented
+to dump intermediate state — coefficients, motion vectors, predictions — for
+per-block / per-pixel comparison):
+
+  - FFmpeg libavcodec vc1dec (LGPL-2.1+) — © the FFmpeg authors. Behavioural
+    oracle only. No source was translated or copied; the LGPL code is not a
+    derivative input to this package.
+  - NihAV (AGPL-3.0) — © Kostya Shishkov. Read for understanding only; NOT used
+    as a code source. No AGPL code was translated or copied.
+
+No proprietary Microsoft source, no SMPTE reference C source, and no
+disassembly of any binary were used. The methodology is clean-room observation:
+the spec is the source of truth for syntax and tables, and ffmpeg is used only
+as an instrumented black box whose output is diffed against this decoder.
+
+PATENT NOTE: VC-1 (SMPTE 421M) is NOT royalty-free — it is
+covered by patents (historically the MPEG-LA VC-1 patent pool). This decoder is
+an educational / research and thumbnailing implementation. Patent licensing for
+any production use is the responsibility of the user.
